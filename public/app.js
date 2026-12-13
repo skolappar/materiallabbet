@@ -67,9 +67,9 @@ function rita(w, h) {
   produkt(u.form, px, py, ps);
   ctx.restore();
   ctx.fillStyle = '#6E6758';
-  ctx.font = '600 ' + Math.round(Math.min(w * 0.022, 16)) + 'px system-ui, sans-serif';
+  ctx.font = '600 ' + Math.max(11, Math.round(Math.min(w * 0.022, 16))) + 'px system-ui, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  ctx.fillText(u.produkt, px, Math.min(h - 22, py + ps * 0.92));
+  textRader(u.produkt, px, Math.min(h - 36, py + ps * 0.92), w * 0.36, Math.max(13, Math.min(w * 0.026, 19)));
 
   /* materialprovet till höger */
   if (m) {
@@ -87,18 +87,31 @@ function rita(w, h) {
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.fillStyle = '#2C2A26';
-    ctx.font = '700 ' + Math.round(Math.min(w * 0.026, 20)) + 'px system-ui, sans-serif';
+    ctx.font = '700 ' + Math.max(12, Math.round(Math.min(w * 0.026, 20))) + 'px system-ui, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    ctx.fillText(m.namn, bx + bw / 2, Math.min(h - 20, by + bh + 8));
+    textRader(m.namn, bx + bw / 2, Math.min(h - 34, by + bh + 8), bw, Math.max(14, Math.min(w * 0.03, 22)));
   } else {
     ctx.fillStyle = 'rgba(44,42,38,.45)';
-    ctx.font = '600 ' + Math.round(Math.min(w * 0.026, 19)) + 'px system-ui, sans-serif';
+    ctx.font = '600 ' + Math.max(12, Math.round(Math.min(w * 0.026, 19))) + 'px system-ui, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('Tryck på ett material på hyllan', w * 0.66, h * 0.5);
+    textRader('Tryck på ett material på hyllan', w * 0.66, h * 0.5, w * 0.6, Math.max(15, Math.min(w * 0.03, 22)));
   }
 }
 
 /* enkel silhuett per produkttyp */
+/* a canvas label broken into lines that fit maxW (small screens got 6 px text before) */
+function textRader(text, x, y, maxW, radH) {
+  const ord = text.split(' '), rader = [];
+  let rad = '';
+  ord.forEach(function (o) {
+    const prov = rad ? rad + ' ' + o : o;
+    if (rad && ctx.measureText(prov).width > maxW) { rader.push(rad); rad = o; } else rad = prov;
+  });
+  if (rad) rader.push(rad);
+  const y0 = ctx.textBaseline === 'middle' ? y - (rader.length - 1) * radH / 2 : y;
+  rader.forEach(function (r, k) { ctx.fillText(r, x, y0 + k * radH); });
+}
+
 function produkt(form, x, y, s) {
   const lin = ctx.lineWidth;
   if (form === 'ram') {
@@ -306,7 +319,7 @@ function visaHylla() {
   const u = uppgift();
   const box = $('#hylla');
   box.innerHTML = '';
-  u.hylla.forEach(function (id) {
+  (S.hylla || u.hylla).forEach(function (id) {
     const m = material(id);
     const b = document.createElement('button');
     b.type = 'button';
@@ -331,6 +344,9 @@ function valjMaterial(id) {
 function startaBild(tyst) {
   const u = uppgift();
   S.fel = 0; S.klar = false; S.vald = null;
+  /* every shelf in data.js lists the right material first: show it shuffled */
+  S.hylla = u.hylla.slice();
+  for (let j = S.hylla.length - 1; j > 0; j -= 1) { const m = Math.floor(Math.random() * (j + 1)); const t = S.hylla[j]; S.hylla[j] = S.hylla[m]; S.hylla[m] = t; }
   $('#nastarad').hidden = true;
   $('#produkt').textContent = 'Uppdrag: ' + u.produkt;
   $('#fragText').textContent = u.fraga;

@@ -247,7 +247,7 @@ window.LF = (function () {
     {
       namn: 'Tre krav och miljön',
       intro: 'Nivå tre. Tre krav samtidigt, och tänk på miljön.',
-      fel1: 'Inte riktigt. Alla tre kraven måste vara gröna. Läs förklaringen och prova igen.',
+      fel1: 'Inte riktigt. Alla tre kraven måste vara gröna i mätaren. Prova ett annat material.',
       uppgifter: [
         {
           produkt: 'Läskflaska', form: 'flaska',
@@ -268,7 +268,7 @@ window.LF = (function () {
           fraga: 'Startbatteriet i en bensinbil ska tåla motorns värme, vara billigt och räcka till att starta motorn. Vilket batteri väljer du?',
           krav: [['energitathet', 2], ['billig', 5], ['tal_varme', 3]], hylla: ['bly', 'litiumjon', 'nimh', 'natriumjon'], ratt: 'bly',
           bra: 'Blybatteriet är tungt men billigt och tåligt, och över 95 procent av blyet återvinns. Därför sitter det fortfarande i bensinbilar.',
-          fel2: 'Blybatteriet är billigast och klarar kraven. Litiumjon är lättare men dyrare än en bensinbil behöver för att starta.'
+          fel2: 'Blybatteriet är billigast och klarar kraven. Litiumjon är lättare men dyrare, och en bensinbil behöver inte så mycket energi för att starta.'
         },
         {
           produkt: 'Regnjacka för fjället', form: 'plagg',
