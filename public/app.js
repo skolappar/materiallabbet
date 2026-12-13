@@ -67,7 +67,7 @@ function rita(w, h) {
   produkt(u.form, px, py, ps);
   ctx.restore();
   ctx.fillStyle = '#6E6758';
-  ctx.font = '600 ' + Math.max(11, Math.round(Math.min(w * 0.022, 16))) + 'px system-ui, sans-serif';
+  ctx.font = '600 ' + Math.max(12, Math.round(Math.min(w * 0.022, 16))) + 'px system-ui, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   textRader(u.produkt, px, Math.min(h - 36, py + ps * 0.92), w * 0.36, Math.max(13, Math.min(w * 0.026, 19)));
 
